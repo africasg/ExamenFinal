@@ -27,14 +27,9 @@ export const validateUser =async (email:string, password:string) =>{
     if(!comparamosContraseñas)return null; 
     return user; 
 }
-export const buyRopita = async (idDeRopa:string, userId:string) => {
+export const findUserById = async (id:string) => {
     const db = getDB();
-    const ropitaAnadir = await getRopitaPorID(idDeRopa);
-    if(!ropitaAnadir) throw new Error ("Esta ropa no existe");
-    await db.collection(CLOTHES_COLLECTION).updateOne({_id:new ObjectId(userId)},{
-        $addToSet:{clothes:idDeRopa}
-    });
-    const updatedUser = await db.collection(USER_COLLECTION).findOne({_id:new ObjectId(userId)})
-    return updatedUser;
+    return await db.collection(USER_COLLECTION).findOne({_id:new ObjectId(id)});
 }
+
 

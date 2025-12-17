@@ -14,7 +14,7 @@ type TokenPayload ={
 export const signToken = (userId: string) =>{
    
     if(!SUPER_SECRET) throw new Error("No creaste el secreto")
-       return jwt.sign({userId}, SUPER_SECRET!,{ expiresIn: "1h"})
+       return jwt.sign({userId}, SUPER_SECRET!,{ expiresIn: "4h"})
 };
 export const verifyToken = (token:string) : TokenPayload|null =>{
     try {

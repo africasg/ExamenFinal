@@ -10,10 +10,9 @@ let db : Db
 export const connectToMongoDb = async (): Promise<void>=>{
     try{
         const urlMongo = process.env.MONGO_URL;
-        //hacer lo de la url en el .env
         if(!urlMongo) throw new Error ("No has metido la URL bobaina")
         client = new MongoClient(urlMongo);
-        await client.connect(); // si da cualquier error irña al catch directamente
+        await client.connect(); 
         db = client.db(dbName);
             console.log("Conectado a Mongo my g");
 

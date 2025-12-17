@@ -6,9 +6,6 @@ import { getUserFromToken } from "./auth";
 
 
 
-
-
-
 const start = async() => {
     await connectToMongoDb();
 
