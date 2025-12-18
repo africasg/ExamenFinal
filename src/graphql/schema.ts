@@ -2,21 +2,61 @@ import { gql } from "apollo-server";
 
 
 export const typeDefs = gql`
-
-     type User {
+    enum PokemonType {
+        NORMAL
+        FIRE
+        WATER
+        ELECTRIC
+        GRASS
+        ICE
+        FIGHTING
+        POISON
+        GROUND
+        FLYING
+        PSYCHIC
+        BUG
+        ROCK
+        GHOST
+        DRAGON
+     }
+     type Trainer {
         _id: ID!
-        email: String!
-        clothes:[Clothing]
+        name: String!
+        #En base datos se guardará solo el id, encadenado OwnedPokemon
+        pokemons:[OwnedPokemon]!
     
      }
+     type Pokemon {
+        _id:ID!
+        name:String!
+        description:String!
+        height:Float!
+        weight:Float!
+        types:[PokemonType!]!
+     }
+     type OwnedPokemon {
+        _id:ID!
+       #En base datos se guardará solo el id, encadenado pokemon.
+        pokemon: Pokemon!
+        nickname: String
+        attack: Int!
+        defense: Int!
+        speed: Int!
+        special: Int!
+        level: Int!
+}
+     
     type Query{
-        me:User
-       
+        me:Trainer
+        pokemons(page: Int, size: Int): [Pokemon]!
+        pokemon(id: ID!): Pokemon
     }
     type Mutation{
-        register(email:String!, password:String!):String!
-        login(email:String!,password:String!):String!
-     
+        startJourney(name:String!, password:String!):String!
+        login(name:String!,password:String!):String!
+        createPokemon(name: String!,description: String!,height: Float!,weight: Float!,types:[PokemonType!]!): Pokemon!
+        catchPokemon(pokemonId: ID!, nickname: String):OwnedPokemon!
+        freePokemon(ownedPokemonId: ID!): Trainer!
     }
 
 `;
