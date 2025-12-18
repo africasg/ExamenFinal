@@ -1,7 +1,6 @@
 import { getDB } from "../db/mongo";
 import bcrypt from "bcryptjs";
-import { CLOTHES_COLLECTION, USER_COLLECTION } from "../utils";
-import { getRopitaPorID } from "./ropita";
+import { USER_COLLECTION } from "../utils";
 import { ObjectId } from "mongodb";
 
 
@@ -13,7 +12,7 @@ export const createUser = async(email:string,password:string)=>{
     const result = await db.collection(USER_COLLECTION).insertOne({
         email,
         password: passEncripta,
-        clothes:[]
+        clothes: []
         //Lo iniciamos con array vaacio ya que tenenos puesto quedebe devolver un array 100%
     });
     return result.insertedId.toString()

@@ -2,8 +2,10 @@
 import { IResolvers } from "@graphql-tools/utils"
 import { createUser, validateUser } from "../collections/users"
 import { signToken } from "../auth"
-import { createRopita, getRopasFromIDs, getRopita, getRopitaPorID } from "../collections/ropita"
+import { ObjectId } from "mongodb"
 import { getDB } from "../db/mongo"
+import { User } from "../types"
+
 
 
 
@@ -15,11 +17,14 @@ export const resolvers:IResolvers={
                 _id: user._id.toString(),
                 ...user
             }
-        }
+        }, 
     },
+   
     User:{
-       
-    },
+    
+
+       },
+    
     Mutation:{
         register: async(_,{email,password})=>{
            const idDeClienteCreado =  await createUser(email,password)   
@@ -30,7 +35,7 @@ export const resolvers:IResolvers={
             if(!user) throw new Error("Bad credentials");
             return signToken(user._id.toString());
             
-        }
+        },
 
     }
 }

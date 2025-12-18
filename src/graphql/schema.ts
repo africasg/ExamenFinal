@@ -6,14 +6,17 @@ export const typeDefs = gql`
      type User {
         _id: ID!
         email: String!
-        clothes: [String]! 
+        clothes:[Clothing]
+    
      }
     type Query{
         me:User
+       
     }
     type Mutation{
         register(email:String!, password:String!):String!
         login(email:String!,password:String!):String!
+     
     }
 
 `;
